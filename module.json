@@ -2,7 +2,7 @@
   "id": "ofm-blastzone",
   "title": "FantasyMaps Blast Zone",
   "description": "Blow up walls with templates. Evolution of theripper93's blastzone. Integrates with Fantasymaps Shared Worlds (destroy the world around you).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "authors": [
     {
       "name": "theripper93",
@@ -16,8 +16,8 @@
     }
   ],
   "compatibility": {
-    "minimum": 11,
-    "verified": 13
+    "minimum": "12",
+    "verified": "13"
   },
   "esmodules": [
     "scripts/main.js"
@@ -30,9 +30,14 @@
       "lang": "en",
       "name": "English",
       "path": "languages/en.json"
+    },
+    {
+      "lang": "it",
+      "name": "Italiano",
+      "path": "languages/it.json"
     }
   ],
   "url": "https://github.com/openfantasymap/ofm-blastzone",
-  "manifest": "https://raw.githubusercontent.com/openfantasymap/ofm-blastzone/master/module.json",
+  "manifest": "https://github.com/openfantasymap/ofm-blastzone/releases/latest/download/module.json",
   "download": "https://github.com/openfantasymap/ofm-blastzone/releases/latest/download/module.zip"
 }

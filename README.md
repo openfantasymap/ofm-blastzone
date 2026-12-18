@@ -1,8 +1,8 @@
-![](https://img.shields.io/badge/Foundry-v11--v13-informational)
+![](https://img.shields.io/badge/Foundry-v12--v13-informational)
 
 # FantasyMaps Blast Zone
 
-Blow up walls with measured templates. An OFM fork of [theripper93/blastzone](https://github.com/theripper93/blastzone), kept alive for Foundry v11+ and wired into [`ofm-shared-world`](https://github.com/openfantasymap/ofm-shared-world) so a blast in one session propagates to every other GM sharing that world.
+Blow up walls with measured templates. An OFM fork of [theripper93/blastzone](https://github.com/theripper93/blastzone), kept alive for Foundry v12 and v13 and wired into [`ofm-shared-world`](https://github.com/openfantasymap/ofm-shared-world) so a blast in one session propagates to every other GM sharing that world.
 
 Before the blast:
 
@@ -14,7 +14,7 @@ After the blast:
 
 ## Using it
 
-Open any `MeasuredTemplateConfig` dialog — a **Blast!** button is added to the header. Confirming the dialog destroys every wall fully enclosed by the template and clips walls that cross its edges.
+Open any template's configuration as a GM: a **Blast!** button is in the header (v12) or in the header menu (v13). Confirming destroys every wall inside the template and cuts walls that cross its edge; the pieces left keep their wall's settings (a door stays a door, a window a window).
 
 ![blast button](https://user-images.githubusercontent.com/1346839/126155931-e46e4192-8258-426e-bfe8-d78fcffd142c.png)
 
@@ -31,9 +31,11 @@ The returned object has `{ destroyed, created }` if you want to chain further lo
 
 ## Compatibility
 
-- Foundry **v11 – v13** (verified on v13).
+- Foundry **v12 – v13**.
 - Supports all four template types: circle, cone, ray, rectangle.
-- Emits `ofmSharedWorldChange` with `{ type: "blast", data: polygon }` when the scene has an `ofm` flag set — picked up by `ofm-shared-world`.
+- Emits `ofmSharedWorldChange` with `{ event: { type: "blast", data: [x, y, …], polygon: [[x, y], …] }, scene }` on scenes made with FantasyMaps Map Canvas. Nothing listens to it yet: `ofm-shared-world` could publish it to other tables.
+- The geometry works from the template's data, not the canvas, so macros on a scene that is not being viewed work too.
+- English and Italian.
 
 ## Installing
 

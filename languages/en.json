@@ -1,7 +1,10 @@
 {
-    "blastzone.templateconfig.blast.text": "Blast",
-    "blastzone.templateconfig.dialog.title": "Blastzone",
-    "blastzone.templateconfig.dialog.content": "Warning, this operation will permanently delete and create walls, are you sure you want to procede with the blast?",
-    "blastzone.templateconfig.dialog.yes": "OK",
-    "blastzone.templateconfig.dialog.no": "Cancel"
+  "blastzone.templateconfig.blast.text": "Blast!",
+  "blastzone.templateconfig.dialog.title": "Blast Zone",
+  "blastzone.templateconfig.dialog.content": "Every wall inside this template is deleted, and walls crossing its edge are cut. This cannot be undone (except with Ctrl+Z on each wall). Blast?",
+  "blastzone.templateconfig.dialog.yes": "Blast",
+  "blastzone.templateconfig.dialog.no": "Cancel",
+  "blastzone.done": "Blast: {destroyed} walls removed or cut, {created} pieces kept.",
+  "blastzone.error.gmOnly": "Only a GM can blow up walls.",
+  "blastzone.error.shape": "Blast Zone does not know this template's shape."
 }

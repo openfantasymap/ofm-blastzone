@@ -1,33 +1,29 @@
 import { BlastZone } from "./BlastZone.js";
 
-const MODULE_ID = "ofm-blastzone";
-
 function resolveTemplate(app) {
-    // v13 ApplicationV2: app.document is the MeasuredTemplateDocument
-    // v10-v12 FormApplication: app.object is the document, app.object._object is the PlaceableObject
-    const doc = app.document ?? app.object;
-    return doc?.object ?? doc?._object ?? null;
+    // v13 ApplicationV2: app.document; v12 FormApplication: app.object
+    return app.document ?? app.object ?? null;
 }
 
-function openBlastDialog(template) {
+async function openBlastDialog(template) {
     const title = game.i18n.localize("blastzone.templateconfig.dialog.title");
     const content = `<p>${game.i18n.localize("blastzone.templateconfig.dialog.content")}</p>`;
     const yes = game.i18n.localize("blastzone.templateconfig.dialog.yes");
     const no = game.i18n.localize("blastzone.templateconfig.dialog.no");
-
     const run = () => new BlastZone(template).blast();
 
     const DialogV2 = foundry.applications?.api?.DialogV2;
     if (DialogV2) {
-        DialogV2.confirm({
-            window: { title },
+        const ok = await DialogV2.confirm({
+            window: { title, icon: "fas fa-bomb" },
             content,
-            yes: { label: yes, icon: "fas fa-bomb", callback: run },
-            no: { label: no }
+            yes: { label: yes, icon: "fas fa-bomb" },
+            no: { label: no, default: true },
+            rejectClose: false
         });
+        if (ok) await run();
         return;
     }
-
     new Dialog({
         title,
         content,
@@ -39,17 +35,26 @@ function openBlastDialog(template) {
     }).render(true);
 }
 
-function injectButton(app, buttons) {
+// v12: FormApplication header buttons
+Hooks.on("getMeasuredTemplateConfigHeaderButtons", (app, buttons) => {
     const template = resolveTemplate(app);
-    if (!template) return;
+    if (!template || !game.user.isGM) return;
     buttons.unshift({
         class: "blast-zone",
-        icon: "fa fa-bomb",
-        label: "Blast!",
+        icon: "fas fa-bomb",
+        label: game.i18n.localize("blastzone.templateconfig.blast.text"),
         onclick: () => openBlastDialog(template)
     });
-}
+});
 
-Hooks.on("getMeasuredTemplateConfigHeaderButtons", injectButton);
-// v13 ApplicationV2 header controls hook shape
-Hooks.on("getHeaderControlsMeasuredTemplateConfig", injectButton);
+// v13: ApplicationV2 header controls (the menu under the window's ⋮ button)
+Hooks.on("getHeaderControlsMeasuredTemplateConfig", (app, controls) => {
+    const template = resolveTemplate(app);
+    if (!template || !game.user.isGM) return;
+    controls.unshift({
+        action: "ofmBlast",
+        icon: "fas fa-bomb",
+        label: "blastzone.templateconfig.blast.text",
+        onClick: () => openBlastDialog(template)
+    });
+});

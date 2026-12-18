@@ -1,0 +1,10 @@
+{
+  "blastzone.templateconfig.blast.text": "Esplodi!",
+  "blastzone.templateconfig.dialog.title": "Zona d'esplosione",
+  "blastzone.templateconfig.dialog.content": "Tutti i muri dentro questo template vengono cancellati, e quelli che ne attraversano il bordo vengono tagliati. Non si può annullare (se non con Ctrl+Z muro per muro). Esplodere?",
+  "blastzone.templateconfig.dialog.yes": "Esplodi",
+  "blastzone.templateconfig.dialog.no": "Annulla",
+  "blastzone.done": "Esplosione: {destroyed} muri rimossi o tagliati, {created} pezzi rimasti.",
+  "blastzone.error.gmOnly": "Solo un GM può far esplodere i muri.",
+  "blastzone.error.shape": "Zona d'esplosione non conosce la forma di questo template."
+}
