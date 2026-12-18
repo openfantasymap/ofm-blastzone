@@ -69,8 +69,29 @@ export class BlastZone {
     }
 }
 
+/**
+ * Blow up the walls under a polygon ([[x, y], …] in the scene's pixels, closed) on `scene`.
+ * ofm-shared-world calls it with `remote: true` for a blast another table made in the same
+ * place: it is applied here and not sent back.
+ */
+export async function blastPolygon(scene, polygon, { remote = false } = {}) {
+    if (!game.user.isGM || !Array.isArray(polygon) || polygon.length < 4) return { destroyed: [], created: [] };
+    const walls = scene.walls.map((w) => {
+        const data = w.toObject();
+        delete data._id;
+        return { id: w.id, c: [...w.c], data };
+    });
+    const plan = planBlast(walls, polygon);
+    if (plan.create.length) await scene.createEmbeddedDocuments("Wall", plan.create);
+    if (plan.destroy.length) await scene.deleteEmbeddedDocuments("Wall", plan.destroy);
+    if (!remote) {
+        Hooks.callAll("ofmSharedWorldChange", { event: { type: "blast", data: polygon.flat(), polygon }, scene });
+    }
+    return { destroyed: plan.destroy, created: plan.create };
+}
+
 // Macro convenience: `new game.modules.get("ofm-blastzone").api.BlastZone(template).blast()`
 Hooks.once("ready", () => {
     const mod = game.modules.get("ofm-blastzone");
-    if (mod) mod.api = { BlastZone };
+    if (mod) mod.api = { BlastZone, blastPolygon };
 });
